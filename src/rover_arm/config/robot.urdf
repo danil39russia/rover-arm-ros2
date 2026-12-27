@@ -1,0 +1,453 @@
+<robot name="wildthumper">
+  <link name="base_link" />
+  <link name="chassis">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="0.026279999999999998" iyy="0.07379999999999999" izz="0.0936" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="chassis_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.42 0.24 0.09" />
+      </geometry>
+    </collision>
+    <visual name="chassis_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.42 0.24 0.09" />
+      </geometry>
+      <material name="chassis_paint">
+        <color rgba="0.075 0.15 0.23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="chassis" />
+    <origin xyz="0 0 0" />
+  </joint>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="front_left_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="front_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="front_left_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="front_left_wheel_link" />
+    <origin xyz="0.16 0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="mid_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="mid_left_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="mid_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="mid_left_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="mid_left_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="mid_left_wheel_link" />
+    <origin xyz="0 0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="rear_left_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="rear_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="rear_left_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="rear_left_wheel_link" />
+    <origin xyz="-0.16 0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="front_right_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="front_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="front_right_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="front_right_wheel_link" />
+    <origin xyz="0.16 -0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="mid_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="mid_right_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="mid_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="mid_right_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="mid_right_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="mid_right_wheel_link" />
+    <origin xyz="0 -0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002188958333333333" iyy="0.000342" izz="0.0002188958333333333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="rear_right_wheel_link_collision">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+    </collision>
+    <visual name="rear_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="-1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.055" />
+      </geometry>
+      <material name="rear_right_wheel_link_paint">
+        <color rgba="0.055 0.06 0.07 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="chassis" />
+    <child link="rear_right_wheel_link" />
+    <origin xyz="-0.16 -0.155 -0.02" />
+    <axis xyz="0 1 0" />
+    <limit effort="5" velocity="35" />
+  </joint>
+  <link name="mount">
+    <inertial>
+      <origin xyz="0 0 0.0175" rpy="0 0 0" />
+      <mass value="0.24" />
+      <inertia ixx="0.00026649999999999997" iyy="0.00026649999999999997" izz="0.000484" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="mount_collision">
+      <origin xyz="0 0 0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.11 0.035" />
+      </geometry>
+    </collision>
+    <visual name="mount_visual">
+      <origin xyz="0 0 0.0175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.11 0.035" />
+      </geometry>
+      <material name="mount_paint">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="mount_joint" type="fixed">
+    <parent link="chassis" />
+    <child link="mount" />
+    <origin xyz="0 0 .045" />
+  </joint>
+  <link name="arm_1">
+    <inertial>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <mass value="0.16" />
+      <inertia ixx="0.0001269866666666667" iyy="0.0001269866666666667" izz="0.00012330666666666667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_1_collision">
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.068 0.068 0.046000000000000006" />
+      </geometry>
+    </collision>
+    <visual name="arm_1_visual">
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.068 0.068 0.07" />
+      </geometry>
+      <material name="arm_1_paint">
+        <color rgba="0.075 0.15 0.23 1" />
+      </material>
+    </visual>
+    <visual name="arm_1_hub">
+      <geometry>
+        <sphere radius="0.03332" />
+      </geometry>
+      <material name="arm_1_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_1_joint" type="revolute">
+    <parent link="mount" />
+    <child link="arm_1" />
+    <origin xyz="0 0 0.035" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8" upper="2.8" effort="8" velocity="1.2" />
+  </joint>
+  <link name="arm_2">
+    <inertial>
+      <origin xyz="0 0 0.0775" rpy="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0004138991666666667" iyy="0.0004138991666666667" izz="6.700666666666667e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_2_collision">
+      <origin xyz="0 0 0.0775" rpy="0 0 0" />
+      <geometry>
+        <box size="0.046 0.046 0.131" />
+      </geometry>
+    </collision>
+    <visual name="arm_2_visual">
+      <origin xyz="0 0 0.0775" rpy="0 0 0" />
+      <geometry>
+        <box size="0.046 0.046 0.155" />
+      </geometry>
+      <material name="arm_2_paint">
+        <color rgba="1 0.43 0.045 1" />
+      </material>
+    </visual>
+    <visual name="arm_2_hub">
+      <geometry>
+        <sphere radius="0.022539999999999998" />
+      </geometry>
+      <material name="arm_2_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_2_joint" type="revolute">
+    <parent link="arm_1" />
+    <child link="arm_2" />
+    <origin xyz="0 0 0.07" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.85" upper="0.85" effort="8" velocity="1.2" />
+  </joint>
+  <link name="arm_3">
+    <inertial>
+      <origin xyz="0 0 0.0675" rpy="0 0 0" />
+      <mass value="0.14" />
+      <inertia ixx="0.00023037000000000006" iyy="0.00023037000000000006" izz="3.549000000000001e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_3_collision">
+      <origin xyz="0 0 0.0675" rpy="0 0 0" />
+      <geometry>
+        <box size="0.039 0.039 0.11100000000000002" />
+      </geometry>
+    </collision>
+    <visual name="arm_3_visual">
+      <origin xyz="0 0 0.0675" rpy="0 0 0" />
+      <geometry>
+        <box size="0.039 0.039 0.135" />
+      </geometry>
+      <material name="arm_3_paint">
+        <color rgba="0.075 0.15 0.23 1" />
+      </material>
+    </visual>
+    <visual name="arm_3_hub">
+      <geometry>
+        <sphere radius="0.01911" />
+      </geometry>
+      <material name="arm_3_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_3_joint" type="revolute">
+    <parent link="arm_2" />
+    <child link="arm_3" />
+    <origin xyz="0 0 0.155" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.68" upper="0.68" effort="8" velocity="1.2" />
+  </joint>
+  <link name="arm_4">
+    <inertial>
+      <origin xyz="0 0 0.0275" rpy="0 0 0" />
+      <mass value="0.065" />
+      <inertia ixx="2.2647083333333332e-05" iyy="2.2647083333333332e-05" izz="1.2523333333333336e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_4_collision">
+      <origin xyz="0 0 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.034 0.034 0.031" />
+      </geometry>
+    </collision>
+    <visual name="arm_4_visual">
+      <origin xyz="0 0 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.034 0.034 0.055" />
+      </geometry>
+      <material name="arm_4_paint">
+        <color rgba="1 0.43 0.045 1" />
+      </material>
+    </visual>
+    <visual name="arm_4_hub">
+      <geometry>
+        <sphere radius="0.01666" />
+      </geometry>
+      <material name="arm_4_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_4_joint" type="revolute">
+    <parent link="arm_3" />
+    <child link="arm_4" />
+    <origin xyz="0 0 0.135" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.7" upper="2.7" effort="8" velocity="1.2" />
+  </joint>
+  <link name="arm_5">
+    <inertial>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="1.3920833333333337e-05" iyy="1.3920833333333337e-05" izz="7.0083333333333346e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_5_collision">
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.029 0.026000000000000002" />
+      </geometry>
+    </collision>
+    <visual name="arm_5_visual">
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.029 0.05" />
+      </geometry>
+      <material name="arm_5_paint">
+        <color rgba="0.075 0.15 0.23 1" />
+      </material>
+    </visual>
+    <visual name="arm_5_hub">
+      <geometry>
+        <sphere radius="0.01421" />
+      </geometry>
+      <material name="arm_5_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_5_joint" type="revolute">
+    <parent link="arm_4" />
+    <child link="arm_5" />
+    <origin xyz="0 0 0.055" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.75" upper="0.75" effort="8" velocity="1.2" />
+  </joint>
+  <link name="arm_6">
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0" />
+      <mass value="0.035" />
+      <inertia ixx="1.2180000000000002e-05" iyy="1.2180000000000002e-05" izz="3.3600000000000004e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="arm_6_collision">
+      <origin xyz="0 0 0.03" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.024 0.036" />
+      </geometry>
+    </collision>
+    <visual name="arm_6_visual">
+      <origin xyz="0 0 0.03" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.024 0.06" />
+      </geometry>
+      <material name="arm_6_paint">
+        <color rgba="1 0.43 0.045 1" />
+      </material>
+    </visual>
+    <visual name="arm_6_hub">
+      <geometry>
+        <sphere radius="0.01176" />
+      </geometry>
+      <material name="arm_6_silver">
+        <color rgba="0.45 0.62 0.69 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="arm_6_joint" type="revolute">
+    <parent link="arm_5" />
+    <child link="arm_6" />
+    <origin xyz="0 0 0.05" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.9" upper="2.9" effort="8" velocity="1.2" />
+  </joint>
+</robot>

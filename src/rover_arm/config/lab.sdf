@@ -1,0 +1,905 @@
+<sdf version="1.9">
+  <world name="lab">
+    <physics name="step" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <direction>0.3 0.2 -1</direction>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <link name="ground">
+        <collision name="floor">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="floor_paint">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <model name="wildthumper">
+      <pose>0 0 0.082 0 0 0</pose>
+      <link name="chassis">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>4.8</mass>
+          <inertia>
+            <ixx>0.026279999999999998</ixx>
+            <iyy>0.07379999999999999</iyy>
+            <izz>0.0936</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="chassis_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.24 0.09</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="chassis_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.24 0.09</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.075 0.15 0.23 1</ambient>
+            <diffuse>0.075 0.15 0.23 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="imu_sensor" type="imu">
+          <always_on>true</always_on>
+          <update_rate>1000</update_rate>
+        </sensor>
+      </link>
+      <link name="front_left_wheel_link">
+        <pose relative_to="chassis">0.16 0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="front_left_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="front_left_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="front_left_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>front_left_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="mid_left_wheel_link">
+        <pose relative_to="chassis">0 0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="mid_left_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="mid_left_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="mid_left_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>mid_left_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="rear_left_wheel_link">
+        <pose relative_to="chassis">-0.16 0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="rear_left_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="rear_left_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="rear_left_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>rear_left_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="front_right_wheel_link">
+        <pose relative_to="chassis">0.16 -0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="front_right_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="front_right_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="front_right_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>front_right_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="mid_right_wheel_link">
+        <pose relative_to="chassis">0 -0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="mid_right_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="mid_right_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="mid_right_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>mid_right_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="rear_right_wheel_link">
+        <pose relative_to="chassis">-0.16 -0.155 -0.02 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0002188958333333333</ixx>
+            <iyy>0.000342</iyy>
+            <izz>0.0002188958333333333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="rear_right_wheel_link_collision">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="rear_right_wheel_link_visual">
+          <pose>0 0 0 -1.57079632679 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.055 0.06 0.07 1</ambient>
+            <diffuse>0.055 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="rear_right_wheel_joint" type="revolute">
+        <parent>chassis</parent>
+        <child>rear_right_wheel_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <effort>5</effort>
+            <velocity>35</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <link name="mount">
+        <pose relative_to="chassis">0 0 .045 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.0175 0 0 0</pose>
+          <mass>0.24</mass>
+          <inertia>
+            <ixx>0.00026649999999999997</ixx>
+            <iyy>0.00026649999999999997</iyy>
+            <izz>0.000484</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="mount_collision">
+          <pose>0 0 0.0175 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.11 0.11 0.035</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="mount_visual">
+          <pose>0 0 0.0175 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.11 0.11 0.035</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.62 0.69 1</ambient>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="mount_joint" type="fixed">
+        <parent>chassis</parent>
+        <child>mount</child>
+      </joint>
+      <link name="arm_1">
+        <pose relative_to="mount">0 0 0.035 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.035 0 0 0</pose>
+          <mass>0.16</mass>
+          <inertia>
+            <ixx>0.0001269866666666667</ixx>
+            <iyy>0.0001269866666666667</iyy>
+            <izz>0.00012330666666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_1_collision">
+          <pose>0 0 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.068 0.068 0.046000000000000006</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_1_visual">
+          <pose>0 0 0.035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.068 0.068 0.07</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.075 0.15 0.23 1</ambient>
+            <diffuse>0.075 0.15 0.23 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_1_hub">
+          <geometry>
+            <sphere>
+              <radius>0.03332</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_1_joint" type="revolute">
+        <parent>mount</parent>
+        <child>arm_1</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.8</lower>
+            <upper>2.8</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_1_joint</joint_name>
+        <topic>/arm/arm_1</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <link name="arm_2">
+        <pose relative_to="arm_1">0 0 0.07 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.0775 0 0 0</pose>
+          <mass>0.19</mass>
+          <inertia>
+            <ixx>0.0004138991666666667</ixx>
+            <iyy>0.0004138991666666667</iyy>
+            <izz>6.700666666666667e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_2_collision">
+          <pose>0 0 0.0775 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.046 0.046 0.131</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_2_visual">
+          <pose>0 0 0.0775 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.046 0.046 0.155</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.43 0.045 1</ambient>
+            <diffuse>1 0.43 0.045 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_2_hub">
+          <geometry>
+            <sphere>
+              <radius>0.022539999999999998</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_2_joint" type="revolute">
+        <parent>arm_1</parent>
+        <child>arm_2</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.85</lower>
+            <upper>0.85</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_2_joint</joint_name>
+        <topic>/arm/arm_2</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <link name="arm_3">
+        <pose relative_to="arm_2">0 0 0.155 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.0675 0 0 0</pose>
+          <mass>0.14</mass>
+          <inertia>
+            <ixx>0.00023037000000000006</ixx>
+            <iyy>0.00023037000000000006</iyy>
+            <izz>3.549000000000001e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_3_collision">
+          <pose>0 0 0.0675 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.039 0.039 0.11100000000000002</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_3_visual">
+          <pose>0 0 0.0675 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.039 0.039 0.135</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.075 0.15 0.23 1</ambient>
+            <diffuse>0.075 0.15 0.23 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_3_hub">
+          <geometry>
+            <sphere>
+              <radius>0.01911</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_3_joint" type="revolute">
+        <parent>arm_2</parent>
+        <child>arm_3</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.68</lower>
+            <upper>0.68</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_3_joint</joint_name>
+        <topic>/arm/arm_3</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <link name="arm_4">
+        <pose relative_to="arm_3">0 0 0.135 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.0275 0 0 0</pose>
+          <mass>0.065</mass>
+          <inertia>
+            <ixx>2.2647083333333332e-05</ixx>
+            <iyy>2.2647083333333332e-05</iyy>
+            <izz>1.2523333333333336e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_4_collision">
+          <pose>0 0 0.0275 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.034 0.034 0.031</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_4_visual">
+          <pose>0 0 0.0275 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.034 0.034 0.055</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.43 0.045 1</ambient>
+            <diffuse>1 0.43 0.045 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_4_hub">
+          <geometry>
+            <sphere>
+              <radius>0.01666</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_4_joint" type="revolute">
+        <parent>arm_3</parent>
+        <child>arm_4</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.7</lower>
+            <upper>2.7</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_4_joint</joint_name>
+        <topic>/arm/arm_4</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <link name="arm_5">
+        <pose relative_to="arm_4">0 0 0.055 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.025 0 0 0</pose>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>1.3920833333333337e-05</ixx>
+            <iyy>1.3920833333333337e-05</iyy>
+            <izz>7.0083333333333346e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_5_collision">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.029 0.026000000000000002</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_5_visual">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.029 0.029 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.075 0.15 0.23 1</ambient>
+            <diffuse>0.075 0.15 0.23 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_5_hub">
+          <geometry>
+            <sphere>
+              <radius>0.01421</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_5_joint" type="revolute">
+        <parent>arm_4</parent>
+        <child>arm_5</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.75</lower>
+            <upper>0.75</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_5_joint</joint_name>
+        <topic>/arm/arm_5</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <link name="arm_6">
+        <pose relative_to="arm_5">0 0 0.05 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.03 0 0 0</pose>
+          <mass>0.035</mass>
+          <inertia>
+            <ixx>1.2180000000000002e-05</ixx>
+            <iyy>1.2180000000000002e-05</iyy>
+            <izz>3.3600000000000004e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="arm_6_collision">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.036</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm_6_visual">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.43 0.045 1</ambient>
+            <diffuse>1 0.43 0.045 1</diffuse>
+          </material>
+        </visual>
+        <visual name="arm_6_hub">
+          <geometry>
+            <sphere>
+              <radius>0.01176</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <diffuse>0.45 0.62 0.69 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="arm_6_joint" type="revolute">
+        <parent>arm_5</parent>
+        <child>arm_6</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.9</lower>
+            <upper>2.9</upper>
+            <effort>8</effort>
+            <velocity>1.2</velocity>
+          </limit>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_6_joint</joint_name>
+        <topic>/arm/arm_6</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>1.2</cmd_max>
+        <cmd_min>-1.2</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/joint_states</topic>
+      </plugin>
+      <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+        <fdm_addr>127.0.0.1</fdm_addr>
+        <fdm_port_in>9002</fdm_port_in>
+        <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+        <lock_step>1</lock_step>
+        <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+        <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+        <imuName>imu_sensor</imuName>
+        <control channel="0">
+          <jointName>front_left_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+        <control channel="0">
+          <jointName>mid_left_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+        <control channel="0">
+          <jointName>rear_left_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+        <control channel="2">
+          <jointName>front_right_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+        <control channel="2">
+          <jointName>mid_right_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+        <control channel="2">
+          <jointName>rear_right_wheel_joint</jointName>
+          <useForce>1</useForce>
+          <multiplier>46.3</multiplier>
+          <offset>-0.5</offset>
+          <servo_min>1000</servo_min>
+          <servo_max>2000</servo_max>
+          <type>VELOCITY</type>
+          <p_gain>0.2</p_gain>
+          <i_gain>0.06</i_gain>
+          <d_gain>0.0001</d_gain>
+          <i_max>1</i_max>
+          <i_min>-1</i_min>
+          <cmd_max>-1.0</cmd_max>
+          <cmd_min>0.0</cmd_min>
+        </control>
+      </plugin>
+    </model>
+  </world>
+</sdf>

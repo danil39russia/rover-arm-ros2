@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+import time
+import rclpy
+from sensor_msgs.msg import JointState
+from rclpy.qos import qos_profile_sensor_data
+
+rclpy.init()
+node = rclpy.create_node('motion_check')
+samples = []
+def receive(msg):
+    q = dict(zip(msg.name,msg.position))
+    keys = [f'arm_{i}_joint' for i in range(1,7)] + [
+        f'{row}_{side}_wheel_joint' for row in ('front','mid','rear') for side in ('left','right')]
+    if all(k in q for k in keys):
+        samples.append([q[k] for k in keys])
+
+node.create_subscription(JointState,'/joint_states',receive,qos_profile_sensor_data)
+end = time.monotonic()+10
+while time.monotonic()<end:
+    rclpy.spin_once(node,timeout_sec=.1)
+ranges = [round(max(x)-min(x),3) for x in zip(*samples)]
+print('Samples:',len(samples),'Joint ranges (arm, wheels), rad:',ranges)
+if not ranges or min(ranges[:6])<.05 or min(ranges[6:])<.2:
+    raise SystemExit('FAIL: insufficient joint motion')
+print('PASS')
